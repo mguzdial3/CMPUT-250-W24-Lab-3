@@ -13,12 +13,18 @@ public class DVDLogo : MonoBehaviour
     //Current direction
     private Vector3 direction;
 
+    private int edgeCollisions = 0;
+    public Sprite newSprite;
+    private SpriteRenderer spriteRenderer;
+    private bool finished = false;
+
     // Start is called before the first frame update
     void Start()
     {
         //Randomly initialize direction
-        direction = new Vector3(Random.Range(-1f,1f), Random.Range(-1f,1f));
+        direction = new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f));
         direction.Normalize();
+        spriteRenderer = GetComponent<SpriteRenderer>();
 
     }
 
@@ -39,26 +45,47 @@ public class DVDLogo : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (finished)return;
         //Move in direction unless we'd go out of bounds, if so bounce with some randomness
+        Vector3 newPosition = transform.position + direction * Time.deltaTime * speed;
 
-        Vector3 newPosition = transform.position + direction*Time.deltaTime*speed;
+        if (edgeCollisions < 5)
+        {
+            //See if a bounce needs to happen before moving
+            if (newPosition.x > X_Max)
+            {
+                FlipDirectionX();
+                edgeCollisions ++;
 
-        //See if a bounce needs to happen before moving
-        if (newPosition.x>X_Max){
-            FlipDirectionX();
-            
-        }
-        else if (newPosition.x<-1*X_Max){
-            FlipDirectionX();
-        }
+            }
+            else if (newPosition.x < -1 * X_Max)
+            {
+                FlipDirectionX();
+                edgeCollisions ++;
+            }
 
-        if (newPosition.y>Y_Max){
-            FlipDirectionY();
-        }
-        else if (newPosition.y<-1*Y_Max){
-            FlipDirectionY();
-        }
+            if (newPosition.y > Y_Max)
+            {
+                FlipDirectionY();
+                edgeCollisions ++;
+            }
+            else if (newPosition.y < -1 * Y_Max)
+            {
+                FlipDirectionY();
+                edgeCollisions ++;
+            }
 
-        transform.position += direction*Time.deltaTime*speed;
+            transform.position += direction * Time.deltaTime * speed;
+        }
+        else
+        {
+            if (newSprite != null)
+            {
+                spriteRenderer.sprite = newSprite;
+                speed = 0f;     // or: finished = true;  (to stop Update logic)
+                finished = true;
+            }   
+        }
+      
     }
 }
