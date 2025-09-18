@@ -35,6 +35,12 @@ public class DVDLogo : MonoBehaviour
         direction.y+= Random.Range(-0.1f,0.1f);
         direction.Normalize();
     }
+    private void speedAmp(){
+        speed += 1f;
+        if (speed >= 20f){
+            speed = 3f;
+        } 
+    }
 
     // Update is called once per frame
     void Update()
@@ -46,17 +52,21 @@ public class DVDLogo : MonoBehaviour
         //See if a bounce needs to happen before moving
         if (newPosition.x>X_Max){
             FlipDirectionX();
+            speedAmp();
             
         }
         else if (newPosition.x<-1*X_Max){
             FlipDirectionX();
+            speedAmp();
         }
 
         if (newPosition.y>Y_Max){
             FlipDirectionY();
+            speedAmp();
         }
         else if (newPosition.y<-1*Y_Max){
             FlipDirectionY();
+            speedAmp();
         }
 
         transform.position += direction*Time.deltaTime*speed;
