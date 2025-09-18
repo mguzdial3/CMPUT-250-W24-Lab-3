@@ -16,6 +16,7 @@ public class DVDLogo : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        
         //Randomly initialize direction
         direction = new Vector3(Random.Range(-1f,1f), Random.Range(-1f,1f));
         direction.Normalize();
@@ -39,6 +40,7 @@ public class DVDLogo : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
         //Move in direction unless we'd go out of bounds, if so bounce with some randomness
 
         Vector3 newPosition = transform.position + direction*Time.deltaTime*speed;
@@ -57,6 +59,7 @@ public class DVDLogo : MonoBehaviour
         }
         else if (newPosition.y<-1*Y_Max){
             FlipDirectionY();
+            speed += 6;
         }
 
         transform.position += direction*Time.deltaTime*speed;
