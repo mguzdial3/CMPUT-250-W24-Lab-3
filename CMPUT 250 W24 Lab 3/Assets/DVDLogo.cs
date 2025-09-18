@@ -26,6 +26,7 @@ public class DVDLogo : MonoBehaviour
         direction.x*=-1;
         direction.x+= Random.Range(-0.1f,0.1f);
         direction.y+= Random.Range(-0.1f,0.1f);
+        speed *= 1.1f;
         direction.Normalize();
     }
 
@@ -33,6 +34,7 @@ public class DVDLogo : MonoBehaviour
         direction.y*=-1;
         direction.x+= Random.Range(-0.1f,0.1f);
         direction.y+= Random.Range(-0.1f,0.1f);
+        speed *= 1.1f;
         direction.Normalize();
     }
 
