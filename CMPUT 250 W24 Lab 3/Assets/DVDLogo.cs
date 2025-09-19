@@ -13,6 +13,9 @@ public class DVDLogo : MonoBehaviour
     //Current direction
     private Vector3 direction;
 
+    //Ball sprite
+    private SpriteRenderer ball;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -36,6 +39,12 @@ public class DVDLogo : MonoBehaviour
         direction.Normalize();
     }
 
+    private void randomizeColor(){
+        ball = GetComponentInChildren<SpriteRenderer>();
+
+        ball.color = new Color(Random.value, Random.value, Random.value);
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -46,17 +55,20 @@ public class DVDLogo : MonoBehaviour
         //See if a bounce needs to happen before moving
         if (newPosition.x>X_Max){
             FlipDirectionX();
-            
+            randomizeColor();
         }
         else if (newPosition.x<-1*X_Max){
             FlipDirectionX();
+            randomizeColor();
         }
 
         if (newPosition.y>Y_Max){
             FlipDirectionY();
+            randomizeColor();
         }
         else if (newPosition.y<-1*Y_Max){
             FlipDirectionY();
+            randomizeColor();
         }
 
         transform.position += direction*Time.deltaTime*speed;
