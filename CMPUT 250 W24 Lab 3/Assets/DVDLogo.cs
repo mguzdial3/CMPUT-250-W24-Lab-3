@@ -9,6 +9,9 @@ public class DVDLogo : MonoBehaviour
 
     //Bounds of the screen (could get these with camera bounds but we can do this since it's a fixed camera)
     public float X_Max = 5, Y_Max = 4;
+    public float shrinkSpeed = 5;
+    public float Or_X_Max = 5;
+    public float Or_Y_Max = 4;
 
     //Current direction
     private Vector3 direction;
@@ -19,14 +22,15 @@ public class DVDLogo : MonoBehaviour
         //Randomly initialize direction
         direction = new Vector3(Random.Range(-1f,1f), Random.Range(-1f,1f));
         direction.Normalize();
-
     }
 
-    private void FlipDirectionX(){
+    private void FlipDirectionX()
+    {
         direction.x*=-1;
         direction.x+= Random.Range(-0.1f,0.1f);
         direction.y+= Random.Range(-0.1f,0.1f);
         direction.Normalize();
+        X_Max = Or_X_Max;
     }
 
     private void FlipDirectionY(){
@@ -34,6 +38,7 @@ public class DVDLogo : MonoBehaviour
         direction.x+= Random.Range(-0.1f,0.1f);
         direction.y+= Random.Range(-0.1f,0.1f);
         direction.Normalize();
+        Y_Max = Or_Y_Max;
     }
 
     // Update is called once per frame
@@ -58,7 +63,8 @@ public class DVDLogo : MonoBehaviour
         else if (newPosition.y<-1*Y_Max){
             FlipDirectionY();
         }
-
+        X_Max = X_Max - 0.002f * shrinkSpeed;
+        Y_Max = Y_Max - 0.002f * shrinkSpeed;
         transform.position += direction*Time.deltaTime*speed;
     }
 }
