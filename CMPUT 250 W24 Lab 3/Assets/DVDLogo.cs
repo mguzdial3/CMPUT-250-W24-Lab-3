@@ -7,6 +7,9 @@ public class DVDLogo : MonoBehaviour
     //Speed it moves at
     public float speed = 3;
 
+    //Speed of rotation
+    public float rotationSpeed = 50f;
+
     //Bounds of the screen (could get these with camera bounds but we can do this since it's a fixed camera)
     public float X_Max = 5, Y_Max = 4;
 
@@ -60,5 +63,7 @@ public class DVDLogo : MonoBehaviour
         }
 
         transform.position += direction*Time.deltaTime*speed;
+
+        transform.Rotate(0f,0f, rotationSpeed * Time.deltaTime);
     }
 }
