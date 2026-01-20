@@ -5,7 +5,7 @@ using UnityEngine;
 public class DVDLogo : MonoBehaviour
 {
     //Speed it moves at
-    public float speed = 3;
+    public float speed = 15;
 
     //Bounds of the screen (could get these with camera bounds but we can do this since it's a fixed camera)
     public float X_Max = 5, Y_Max = 4;
@@ -43,6 +43,7 @@ public class DVDLogo : MonoBehaviour
 
         Vector3 newPosition = transform.position + direction*Time.deltaTime*speed;
 
+        
         //See if a bounce needs to happen before moving
         if (newPosition.x>X_Max){
             FlipDirectionX();
@@ -58,6 +59,18 @@ public class DVDLogo : MonoBehaviour
         else if (newPosition.y<-1*Y_Max){
             FlipDirectionY();
         }
+
+        float spinnyness = Mathf.PerlinNoise(Time.time, 0);
+        if (spinnyness < 0.3f) {
+            spinnyness = 0f;
+        }
+        spinnyness *= 20f;
+
+        float spinDirection = Mathf.PerlinNoise(Time.time, 0) * 2f - 1f;
+
+        float angle = Mathf.Atan2(direction.y, direction.x);
+        angle += spinDirection * spinnyness * Time.deltaTime;
+        direction = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle));
 
         transform.position += direction*Time.deltaTime*speed;
     }
