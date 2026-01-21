@@ -59,6 +59,6 @@ public class DVDLogo : MonoBehaviour
             FlipDirectionY();
         }
 
-        transform.position += direction*Time.deltaTime*speed;
+        transform.position += 3*direction*Time.deltaTime*speed;
     }
 }
