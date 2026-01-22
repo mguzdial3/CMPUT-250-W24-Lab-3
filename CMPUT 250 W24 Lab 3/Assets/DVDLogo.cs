@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DVDLogo : MonoBehaviour
+public class DVDLogo : AnimatedEntity
 {
     //Speed it moves at
     public float speed = 3;
@@ -19,6 +19,7 @@ public class DVDLogo : MonoBehaviour
         //Randomly initialize direction
         direction = new Vector3(Random.Range(-1f,1f), Random.Range(-1f,1f));
         direction.Normalize();
+        AnimationSetup();
 
     }
 
@@ -40,7 +41,7 @@ public class DVDLogo : MonoBehaviour
     void Update()
     {
         //Move in direction unless we'd go out of bounds, if so bounce with some randomness
-
+        AnimationUpdate();
         Vector3 newPosition = transform.position + direction*Time.deltaTime*speed;
 
         //See if a bounce needs to happen before moving
