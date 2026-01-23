@@ -13,26 +13,29 @@ public class DVDLogo : MonoBehaviour
     //Current direction
     private Vector3 direction;
 
+    private SpriteRenderer spriteRenderer;
+
     // Start is called before the first frame update
     void Start()
     {
         //Randomly initialize direction
         direction = new Vector3(Random.Range(-1f,1f), Random.Range(-1f,1f));
         direction.Normalize();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
     }
 
     private void FlipDirectionX(){
         direction.x*=-1;
-        direction.x+= Random.Range(-0.1f,0.1f);
-        direction.y+= Random.Range(-0.1f,0.1f);
+        direction.x+= Random.Range(-0.3f,0.3f);
+        direction.y+= Random.Range(-0.3f,0.3f);
         direction.Normalize();
     }
 
     private void FlipDirectionY(){
         direction.y*=-1;
-        direction.x+= Random.Range(-0.1f,0.1f);
-        direction.y+= Random.Range(-0.1f,0.1f);
+        direction.x+= Random.Range(-0.3f,0.3f);
+        direction.y+= Random.Range(-0.3f,0.3f);
         direction.Normalize();
     }
 
@@ -58,7 +61,10 @@ public class DVDLogo : MonoBehaviour
         else if (newPosition.y<-1*Y_Max){
             FlipDirectionY();
         }
-
+        
+        float h, s, v;
+        Color.RGBToHSV(spriteRenderer.color, out h, out s, out v);
+        spriteRenderer.color = Color.HSVToRGB(h + Time.deltaTime / 10, 1, 1);
         transform.position += direction*Time.deltaTime*speed;
     }
 }
