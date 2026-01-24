@@ -1,10 +1,14 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
 public class DVDLogo : MonoBehaviour
 {
-    //Speed it moves at
+    public Transform target;            // drag cutecd here
+    public float baseScale = 1f;        // normal size
+    public float pulseAmount = 0.15f;   // how much it grows/shrinks
+    public float pulseSpeed = 2f;       // how fast it pulses
+
+    //Speed it moves at    
     public float speed = 3;
 
     //Bounds of the screen (could get these with camera bounds but we can do this since it's a fixed camera)
@@ -16,6 +20,8 @@ public class DVDLogo : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        target = transform.Find("cutecd");
+
         //Randomly initialize direction
         direction = new Vector3(Random.Range(-1f,1f), Random.Range(-1f,1f));
         direction.Normalize();
@@ -27,6 +33,7 @@ public class DVDLogo : MonoBehaviour
         direction.x+= Random.Range(-0.1f,0.1f);
         direction.y+= Random.Range(-0.1f,0.1f);
         direction.Normalize();
+
     }
 
     private void FlipDirectionY(){
@@ -34,6 +41,7 @@ public class DVDLogo : MonoBehaviour
         direction.x+= Random.Range(-0.1f,0.1f);
         direction.y+= Random.Range(-0.1f,0.1f);
         direction.Normalize();
+
     }
 
     // Update is called once per frame
@@ -60,5 +68,9 @@ public class DVDLogo : MonoBehaviour
         }
 
         transform.position += direction*Time.deltaTime*speed;
+
+        float s = baseScale + Mathf.Sin(Time.time * pulseSpeed) * pulseAmount;
+        target.localScale = new Vector3(s, s, 1f);
+
     }
 }
