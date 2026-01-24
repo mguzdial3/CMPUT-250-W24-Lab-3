@@ -7,11 +7,15 @@ public class DVDLogo : MonoBehaviour
     //Speed it moves at
     public float speed = 3;
 
+    //Speed object rotates at
+    public float rotateSpeed = 100f;
+
     //Bounds of the screen (could get these with camera bounds but we can do this since it's a fixed camera)
     public float X_Max = 5, Y_Max = 4;
 
     //Current direction
     private Vector3 direction;
+    
 
     // Start is called before the first frame update
     void Start()
@@ -40,7 +44,7 @@ public class DVDLogo : MonoBehaviour
     void Update()
     {
         //Move in direction unless we'd go out of bounds, if so bounce with some randomness
-
+        transform.Rotate(0f, 0f, rotateSpeed * Time.deltaTime);
         Vector3 newPosition = transform.position + direction*Time.deltaTime*speed;
 
         //See if a bounce needs to happen before moving
