@@ -8,7 +8,7 @@ public class DVDLogo : MonoBehaviour
     public float speed = 3;
 
     //Speed object rotates at
-    public float rotateSpeed = 100f;
+    public float rotateSpeed = 200f;
 
     //Bounds of the screen (could get these with camera bounds but we can do this since it's a fixed camera)
     public float X_Max = 5, Y_Max = 4;
