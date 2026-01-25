@@ -42,25 +42,32 @@ public class DVDLogo : MonoBehaviour
         //Move in direction unless we'd go out of bounds, if so bounce with some randomness
 
         Vector3 newPosition = transform.position + direction*Time.deltaTime*speed;
-
         //See if a bounce needs to happen before moving
+        float maxSpeed = 500;
         if (newPosition.x>X_Max){
             FlipDirectionX();
-            speed *= 2;
-            
+            if (speed < maxSpeed){
+                speed *= 2;
+            }
         }
         else if (newPosition.x<-1*X_Max){
             FlipDirectionX();
-            speed *= 2;
+            if (speed < maxSpeed){
+                speed *= 2;
+            }
         }
 
         if (newPosition.y>Y_Max){
             FlipDirectionY();
-            speed *= 2;
+            if (speed < maxSpeed){
+                speed *= 2;
+            }
         }
         else if (newPosition.y<-1*Y_Max){
             FlipDirectionY();
-            speed *= 2;
+            if (speed < maxSpeed){
+                speed *= 2;
+            }
         }
 
         transform.position += direction*Time.deltaTime*speed;
